@@ -409,6 +409,11 @@ body.dark-mode .starter-option,body.dark-mode .checkpoint-option,body.dark-mode 
 .homework-summary p{margin:5px 0;font-size:21px;line-height:1.4}
 .homework-restart{min-height:50px;margin-top:12px;padding:10px 15px;border:1px solid #c4d7c7;border-radius:11px;background:#e0edce;color:#254d37;font-weight:700}
 .homework-restart:hover{background:#d3e7b8}
+.homework-summary-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}
+.homework-summary-actions button{margin-top:0}
+.homework-download{min-height:50px;padding:10px 15px;border:0;border-radius:11px;background:#d8ed9c;color:#193f32;font-weight:700}
+.homework-download:hover{background:#cce48a}
+.homework-download:focus-visible{outline:3px solid #fff;outline-offset:3px}
 body.dark-mode .homework-launcher-panel,body.dark-mode .homework-question{background:#222f2b;border-color:#3a5144}
 body.dark-mode .homework-launcher-copy h2,body.dark-mode .homework-dialog-header h2,body.dark-mode .homework-section-heading h2{color:#d8edce}
 body.dark-mode .homework-launcher-copy p,body.dark-mode .homework-total-note,body.dark-mode .homework-dialog-header p,body.dark-mode .homework-plot-instructions,body.dark-mode .homework-plot-caption{color:#bac8be}
@@ -446,5 +451,7 @@ body.dark-mode .homework-data-table tbody tr:nth-child(even){background:#222f2b}
   .homework-match-row,.homework-number-row{grid-template-columns:1fr;gap:7px}
   .homework-finish-row{align-items:stretch;flex-direction:column;padding:14px}
   .homework-finish-row .button{width:100%}
+  .homework-summary-actions{align-items:stretch;flex-direction:column}
   .homework-restart{width:100%}
+  .homework-download{width:100%}
 }

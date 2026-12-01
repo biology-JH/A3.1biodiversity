@@ -1,3 +1,5 @@
+import {downloadMarkedHomeworkPdf} from './marked-report.js';
+
 export const HOMEWORK_SECTIONS = [
   {
     id: 'homework-core',
@@ -655,7 +657,17 @@ export function initHomework() {
       reset();
       document.querySelector('.homework-dialog-content').scrollTo({top: 0, behavior: 'smooth'});
     });
-    summary.append(title, score, detail, restart);
+    const actions = create('div', 'homework-summary-actions');
+    const download = create('button', 'homework-download', 'Download marked PDF');
+    download.type = 'button';
+    download.addEventListener('click', () => downloadMarkedHomeworkPdf({
+      sections: HOMEWORK_SECTIONS,
+      responses,
+      awarded,
+      total: HOMEWORK_TOTAL,
+    }));
+    actions.append(restart, download);
+    summary.append(title, score, detail, actions);
     summary.hidden = false;
     finishButton.disabled = true;
     summary.scrollIntoView({behavior: 'smooth', block: 'nearest'});
