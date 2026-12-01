@@ -1,4 +1,13 @@
 
-.homework-plot-undo{min-height:48px;margin:4px 0 8px;padding:8px 13px;border:1px solid #cbd9ce;border-radius:10px;background:#f1f6ef;color:#365944;font-weight:700}
-.homework-plot-undo:disabled{opacity:.55;cursor:default}
-body.dark-mode .homework-plot-undo{background:#263631;border-color:#405149;color:#d5e3d9}
+.homework-data-table-scroll{max-width:100%;margin:12px 0 14px;overflow-x:auto;border:1px solid #dce6df;border-radius:12px;background:#fff;overscroll-behavior-inline:contain}
+.homework-data-table-scroll:focus-visible{outline:3px solid var(--fern);outline-offset:2px}
+.homework-data-table{width:100%;border-collapse:collapse;color:#3b4e43;font-size:20px;line-height:1.35}
+.homework-data-table caption{padding:11px 13px;text-align:left;background:#edf4ec;color:var(--forest);font-weight:700;font-size:20px}
+.homework-data-table th,.homework-data-table td{min-width:145px;padding:10px 13px;text-align:left;border-top:1px solid #e1e8e2;border-right:1px solid #e1e8e2}
+.homework-data-table th{background:#f5f8f4;color:#365943;font-weight:700}
+.homework-data-table tbody tr:nth-child(even){background:#fafcf9}
+body.dark-mode .homework-data-table-scroll{background:#192522;border-color:#405149}
+body.dark-mode .homework-data-table{color:#d5e3d9}
+body.dark-mode .homework-data-table caption,body.dark-mode .homework-data-table th{background:#263631;color:#d8edce}
+body.dark-mode .homework-data-table th,body.dark-mode .homework-data-table td{border-color:#405149}
+body.dark-mode .homework-data-table tbody tr:nth-child(even){background:#222f2b}

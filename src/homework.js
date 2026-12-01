@@ -20,6 +20,7 @@ export const HOMEWORK_SECTIONS = [
         id: 'hw-genome-plot', type: 'plot', marks: 4,
         prompt: '1(c) Place the four reported organisms on the supplied log-x / linear-y graph. Click once for each organism in the listed order; place its point as accurately as you can.',
         figure: {src: 'assets/homework/genome-size-plot-template.jpg', alt: 'Blank graph with logarithmic 1C genome-size x-axis and linear protein-coding gene-count y-axis', caption: 'Use the log x-axis for genome size (Mbp) and the linear y-axis for reported protein-coding genes.'},
+        dataTable: {caption: 'Organism data to plot', headers: ['Organism', '1C genome size (Mbp)', 'Reported protein-coding genes'], rows: [['Budding yeast', '12', '6,021'], ['Arabidopsis', '135', '27,549'], ['Fruit fly', '140', '13,986'], ['Human', '3,200', '19,890']]},
         graph: {
           bounds: {left: 0.075, right: 0.969, top: 0.059, bottom: 0.914},
           x: {min: 10, max: 10000, scale: 'log'}, y: {min: 0, max: 30000, scale: 'linear'},
@@ -60,6 +61,7 @@ export const HOMEWORK_SECTIONS = [
         id: 'hw-sequencing-plot', type: 'plot', marks: 4,
         prompt: '2(a) Plot the four sequencing-cost estimates on the supplied graph. Click once for each dated estimate, in the listed order.',
         figure: {src: 'assets/homework/sequencing-cost-plot-template.jpg', alt: 'Blank graph with year x-axis and logarithmic estimated cost-per-genome y-axis', caption: 'The y-axis is logarithmic. Keep the observations in chronological order.'},
+        dataTable: {caption: 'Sequencing-cost estimates to plot', headers: ['Date', 'Platform period', 'Estimated cost per genome (US$)'], rows: [['2001-09-30', 'Sanger', '$95,263,071.92'], ['2007-10-31', 'Sanger', '$7,147,571.39'], ['2008-01-31', 'Second generation', '$3,063,819.99'], ['2022-05-31', 'Second generation', '$524.62']]},
         graph: {
           bounds: {left: 0.134, right: 0.991, top: 0.059, bottom: 0.902},
           x: {min: 2001, max: 2022, scale: 'linear'}, y: {min: 100, max: 100000000, scale: 'log'},
@@ -393,6 +395,28 @@ export function initHomework() {
     parent.append(fig);
   }
 
+  function addDataTable(parent, data) {
+    const region = create('div', 'homework-data-table-scroll');
+    region.tabIndex = 0;
+    region.setAttribute('role', 'region');
+    region.setAttribute('aria-label', data.caption);
+    const table = create('table', 'homework-data-table');
+    const caption = create('caption', '', data.caption);
+    const head = create('thead');
+    const headRow = create('tr');
+    data.headers.forEach(label => headRow.append(create('th', '', label)));
+    head.append(headRow);
+    const body = create('tbody');
+    data.rows.forEach(row => {
+      const tr = create('tr');
+      row.forEach(value => tr.append(create('td', '', value)));
+      body.append(tr);
+    });
+    table.append(caption, head, body);
+    region.append(table);
+    parent.append(region);
+  }
+
   function refreshScore() {
     const totalAwarded = [...awarded.values()].reduce((sum, marks) => sum + marks, 0);
     const checked = awarded.size;
@@ -412,6 +436,7 @@ export function initHomework() {
     const prompt = create('h3', 'homework-prompt', question.prompt);
     article.append(head, prompt);
     if (question.figure && question.type !== 'plot') addFigure(article, question.figure);
+    if (question.dataTable) addDataTable(article, question.dataTable);
     if (question.figures) {
       const figureRow = create('div', 'homework-figure-row');
       question.figures.forEach(figure => addFigure(figureRow, figure));
