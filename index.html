@@ -231,6 +231,21 @@
           <div id="plenary-model" class="plenary-model" hidden><strong>Self-check:</strong> Identify a relevant method or observation; connect it to a defensible inference; then state a limitation. For example, chromosome banding plus internal telomeric repeats and a vestigial centromere support the chromosome-2 fusion hypothesis, while chromosome count alone would not establish it.</div>
         </section>
 
+        <section class="homework-launcher-panel" aria-labelledby="homework-launcher-title">
+          <div class="homework-launcher-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" focusable="false"><path d="M20 13h24a5 5 0 0 1 5 5v34a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M25 13v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M23 28h18M23 37h18M23 46h11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/><path d="m42 48 9-9 6 6-9 9-8 2Z" fill="#d7ec9a" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></svg>
+          </div>
+          <div class="homework-launcher-copy">
+            <span class="eyebrow">A3.1 · SELF-MARKING HOMEWORK</span>
+            <h2 id="homework-launcher-title">Ready to test your reasoning?</h2>
+            <p>Work through the shared SL + HL questions, then try the HL extension. Your answers are marked as you go.</p>
+          </div>
+          <button id="homework-launcher" class="homework-launcher-button" type="button" aria-haspopup="dialog" aria-controls="homework-dialog">
+            <span>Open homework</span><span class="homework-launcher-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="homework-total-note">59 marks · Core 40 · HL extension 19</p>
+        </section>
+
         <footer class="site-footer">
           <div class="footer-brand"><img src="assets/bioatlas-dna-mark.png" alt=""><span>BioAtlas <small>FIELD LEARNING</small></span></div>
           <p>A practical field guide to biodiversity, genomes and classification.</p>
@@ -239,6 +254,21 @@
     </div>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="homework-dialog" class="homework-dialog" aria-labelledby="homework-dialog-title">
+    <div class="homework-dialog-shell">
+      <header class="homework-dialog-header">
+        <div><span class="eyebrow">IB BIOLOGY · FIRST ASSESSMENT 2025</span><h2 id="homework-dialog-title">A3.1 Biodiversity homework</h2><p>Answer each question, then select “Check response” for automatic marking and feedback.</p></div>
+        <button id="homework-close" class="homework-close" type="button" aria-label="Close homework">×</button>
+      </header>
+      <div class="homework-scorebar" aria-live="polite"><strong><span id="homework-score">0</span> / <span id="homework-score-total">59</span> marks</strong><div class="homework-meter" aria-hidden="true"><span id="homework-meter-fill"></span></div><span id="homework-progress">0 responses checked</span></div>
+      <div class="homework-dialog-content">
+        <p class="homework-instructions">Calculations accept ordinary or scientific notation. For graph questions, click the plot to place each point in the order shown. The original answer key is represented as short, automatically markable tasks.</p>
+        <div id="homework-sections"></div>
+        <div class="homework-finish-row"><p>Each checked answer receives immediate marks and an explanation. Unchecked questions count as zero in the final result.</p><button id="homework-finish" class="button button-primary" type="button">Finish and view marks</button></div>
+        <div id="homework-summary" class="homework-summary" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </dialog>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

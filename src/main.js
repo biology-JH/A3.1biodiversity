@@ -1,6 +1,7 @@
 import { FAUNA, FLASHCARDS, GENOME_DATA, IMAGES, QUIZ, SESSION_CHECKPOINTS } from './data.js';
 import { DIAGRAMS, DIAGRAM_IMAGES, SYLLABUS_MODULES } from './syllabus.js';
 import { STUDY_GUIDE } from './guide.js';
+import { initHomework } from './homework.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -681,6 +682,7 @@ function init() {
   renderModuleProgress();
   renderStarterActivity();
   renderPlenary();
+  initHomework();
   $('#finish-quiz').addEventListener('click', finishQuiz);
   document.addEventListener('error', event => {
     const element = event.target;
