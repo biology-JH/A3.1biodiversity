@@ -254,11 +254,20 @@
     </div>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="homework-dialog" class="homework-dialog" aria-labelledby="homework-dialog-title">
+  <dialog id="homework-dialog" class="homework-dialog" aria-label="A3.1 Biodiversity homework">
     <div class="homework-dialog-shell">
       <header class="homework-dialog-header">
-        <div><span class="eyebrow">IB BIOLOGY · FIRST ASSESSMENT 2025</span><h2 id="homework-dialog-title">A3.1 Biodiversity homework</h2><p>Answer each question, then select “Check response” for automatic marking and feedback.</p></div>
-        <button id="homework-close" class="homework-close" type="button" aria-label="Close homework">×</button>
+        <div class="homework-dialog-toolbar">
+          <button id="homework-info-toggle" class="homework-info-toggle" type="button" aria-controls="homework-dialog-info" aria-expanded="false" aria-label="Show homework information">
+            <span class="homework-info-toggle-label">Show homework information</span><span class="homework-info-toggle-icon" aria-hidden="true">＋</span>
+          </button>
+          <button id="homework-close" class="homework-close" type="button" aria-label="Close homework">×</button>
+        </div>
+        <div id="homework-dialog-info" class="homework-dialog-info" hidden>
+          <span class="eyebrow">IB BIOLOGY · FIRST ASSESSMENT 2025</span>
+          <h2 id="homework-dialog-title">A3.1 Biodiversity homework</h2>
+          <p>Answer each question, then select “Check response” for automatic marking and feedback.</p>
+        </div>
       </header>
       <div class="homework-scorebar" aria-live="polite"><strong><span id="homework-score">0</span> / <span id="homework-score-total">59</span> marks</strong><div class="homework-meter" aria-hidden="true"><span id="homework-meter-fill"></span></div><span id="homework-progress">0 responses checked</span></div>
       <div class="homework-dialog-content">

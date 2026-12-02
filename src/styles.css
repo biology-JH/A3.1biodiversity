@@ -338,13 +338,18 @@ body.dark-mode .starter-option,body.dark-mode .checkpoint-option,body.dark-mode 
 .homework-launcher-copy p{margin:5px 0 0;color:#63746a;font-size:20px;line-height:1.45}
 .homework-launcher-button{display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:12px 17px;border:0;border-radius:16px;background:var(--forest);color:white;font-weight:700;box-shadow:0 8px 20px rgba(16,68,52,.16);transition:transform .18s,background .18s}
 .homework-launcher-button:hover{transform:translateY(-2px);background:#17654e}
-.homework-launcher-button:focus-visible,.homework-close:focus-visible,.homework-check:focus-visible{outline:3px solid var(--fern);outline-offset:3px}
+.homework-launcher-button:focus-visible,.homework-info-toggle:focus-visible,.homework-close:focus-visible,.homework-check:focus-visible{outline:3px solid var(--fern);outline-offset:3px}
 .homework-launcher-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#d7ec9a;color:#193f32;font-size:24px!important}
 .homework-total-note{position:absolute;left:121px;bottom:14px;margin:0;color:#718078;font-size:20px}
 .homework-dialog{width:min(1100px,calc(100vw - 30px));max-width:none;max-height:calc(100dvh - 28px);padding:0;border:1px solid #d6e3d8;border-radius:23px;background:#f5f8f5;color:var(--ink);box-shadow:0 28px 90px rgba(0,0,0,.3);overflow:hidden}
 .homework-dialog::backdrop{background:rgba(10,28,24,.66);backdrop-filter:blur(4px)}
 .homework-dialog-shell{display:flex;flex-direction:column;max-height:calc(100dvh - 30px)}
-.homework-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:23px 27px 17px;background:#fff;border-bottom:1px solid var(--line)}
+.homework-dialog-header{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 27px;background:#fff;border-bottom:1px solid var(--line)}
+.homework-dialog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.homework-info-toggle{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:9px 15px;border:1px solid #d5e2d7;border-radius:14px;background:#f2f7f1;color:var(--forest);font-weight:700;text-align:left}
+.homework-info-toggle:hover{background:#e9f2e7;border-color:#b9d0bd}
+.homework-info-toggle-icon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#dcebbf;color:#31553c;font-size:24px!important;line-height:1}
+.homework-dialog-info{padding:12px 1px 3px}
 .homework-dialog-header h2{margin:6px 0;color:var(--forest);font:600 32px/1.18 'Fraunces',Georgia,serif}
 .homework-dialog-header p{margin:5px 0 0;color:#63746a;font-size:20px;line-height:1.4}
 .homework-close{flex:none;display:grid;place-items:center;width:52px;height:52px;min-width:52px!important;padding:0;border:1px solid #dce6df;border-radius:15px;background:#f4f8f3;color:var(--forest);font-size:32px!important;line-height:1}
@@ -416,6 +421,9 @@ body.dark-mode .starter-option,body.dark-mode .checkpoint-option,body.dark-mode 
 .homework-download:focus-visible{outline:3px solid #fff;outline-offset:3px}
 body.dark-mode .homework-launcher-panel,body.dark-mode .homework-question{background:#222f2b;border-color:#3a5144}
 body.dark-mode .homework-launcher-copy h2,body.dark-mode .homework-dialog-header h2,body.dark-mode .homework-section-heading h2{color:#d8edce}
+body.dark-mode .homework-info-toggle{background:#192522;border-color:#405149;color:#d5e3d9}
+body.dark-mode .homework-info-toggle:hover{background:#263631}
+body.dark-mode .homework-info-toggle-icon{background:#344c3b;color:#d8edce}
 body.dark-mode .homework-launcher-copy p,body.dark-mode .homework-total-note,body.dark-mode .homework-dialog-header p,body.dark-mode .homework-plot-instructions,body.dark-mode .homework-plot-caption{color:#bac8be}
 body.dark-mode .homework-dialog{background:#192522;color:#e1e9e3;border-color:#35443e}
 body.dark-mode .homework-dialog-header{background:#222f2b;border-color:#35443e}
@@ -439,7 +447,7 @@ body.dark-mode .homework-data-table tbody tr:nth-child(even){background:#222f2b}
   .homework-total-note{left:16px;bottom:12px}
   .homework-dialog{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);border-radius:17px}
   .homework-dialog-shell{max-height:calc(100dvh - 14px)}
-  .homework-dialog-header{padding:17px 15px 13px;gap:10px}
+  .homework-dialog-header{padding:7px 12px}
   .homework-dialog-header h2{font-size:27px}.homework-dialog-header p{font-size:20px}
   .homework-close{width:48px;height:48px;min-width:48px!important}
   .homework-scorebar{flex-wrap:wrap;gap:7px 12px;padding:10px 15px}

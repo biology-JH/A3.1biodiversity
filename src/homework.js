@@ -363,6 +363,8 @@ export function initHomework() {
   const dialog = document.querySelector('#homework-dialog');
   const launcher = document.querySelector('#homework-launcher');
   const closeButton = document.querySelector('#homework-close');
+  const infoToggle = document.querySelector('#homework-info-toggle');
+  const infoPanel = document.querySelector('#homework-dialog-info');
   const sectionsHost = document.querySelector('#homework-sections');
   const finishButton = document.querySelector('#homework-finish');
   const summary = document.querySelector('#homework-summary');
@@ -370,7 +372,7 @@ export function initHomework() {
   const scoreTotal = document.querySelector('#homework-score-total');
   const meter = document.querySelector('#homework-meter-fill');
   const progress = document.querySelector('#homework-progress');
-  if (!dialog || !launcher || !closeButton || !sectionsHost) return;
+  if (!dialog || !launcher || !closeButton || !infoToggle || !infoPanel || !sectionsHost) return;
 
   const responses = new Map();
   const awarded = new Map();
@@ -673,6 +675,14 @@ export function initHomework() {
     if (!responses.size) reset();
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+  });
+  infoToggle.addEventListener('click', () => {
+    const expanded = infoPanel.hidden;
+    infoPanel.hidden = !expanded;
+    infoToggle.setAttribute('aria-expanded', String(expanded));
+    infoToggle.setAttribute('aria-label', `${expanded ? 'Hide' : 'Show'} homework information`);
+    infoToggle.querySelector('.homework-info-toggle-label').textContent = `${expanded ? 'Hide' : 'Show'} homework information`;
+    infoToggle.querySelector('.homework-info-toggle-icon').textContent = expanded ? '－' : '＋';
   });
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
