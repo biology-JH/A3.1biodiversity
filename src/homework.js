@@ -10,6 +10,8 @@ export const HOMEWORK_SECTIONS = [
         id: 'hw-genome-ratio', type: 'number', marks: 1,
         prompt: '1(a) Calculate the human-to-yeast 1C genome-size ratio. Give 3 significant figures.',
         fields: [{label: 'Human ÷ yeast (×)', answer: 266.7, tolerance: 0.2, marks: 1}],
+        dataTable: {caption: 'Genome-size and reported gene-count data', headers: ['Organism', 'Organisation', '1C genome size (Mbp)', 'Reported protein-coding genes'], rows: [['*Saccharomyces cerevisiae*', 'Budding yeast', '12', '6,021'], ['*Arabidopsis thaliana*', 'Thale cress', '135', '27,549'], ['*Drosophila melanogaster*', 'Fruit fly', '140', '13,986'], ['*Homo sapiens*', 'Human', '3,200', '19,890'], ['*Paris japonica*', 'Japanese canopy plant', '149,000', 'Not reported'], ['*Amoeba proteus*', 'Amoeba', '290,000', 'Not reported']]},
+        figure: {src: 'assets/homework/genome-plant.jpg', alt: 'Flowering plant photograph shown with the genome-size dataset', caption: 'Plant photograph accompanying the dataset. Use the tabulated values for quantitative comparisons.'},
         explanation: '3,200 ÷ 12 = 266.7, so the human haploid genome is about 267 times the yeast value.',
       },
       {
@@ -61,13 +63,14 @@ export const HOMEWORK_SECTIONS = [
       },
       {
         id: 'hw-sequencing-plot', type: 'plot', marks: 4,
-        prompt: '2(a) Plot the four sequencing-cost estimates on the supplied graph. Click once for each dated estimate, in the listed order.',
-        figure: {src: 'assets/homework/sequencing-cost-plot-template.jpg', alt: 'Blank graph with year x-axis and logarithmic estimated cost-per-genome y-axis', caption: 'The y-axis is logarithmic. Keep the observations in chronological order.'},
+        prompt: '2(a) Plot the four sequencing-cost estimates on the supplied graph. Place points in date order; the site connects consecutive points automatically to show the required line.',
+        figure: {src: 'assets/homework/sequencing-cost-plot-template.jpg', alt: 'Blank graph with year x-axis and logarithmic estimated cost-per-genome y-axis', caption: 'The y-axis is logarithmic; points are joined in chronological order after placement.'},
         dataTable: {caption: 'Sequencing-cost estimates to plot', headers: ['Date', 'Platform period', 'Estimated cost per genome (US$)'], rows: [['2001-09-30', 'Sanger', '$95,263,071.92'], ['2007-10-31', 'Sanger', '$7,147,571.39'], ['2008-01-31', 'Second generation', '$3,063,819.99'], ['2022-05-31', 'Second generation', '$524.62']]},
         graph: {
           bounds: {left: 0.134, right: 0.991, top: 0.059, bottom: 0.902},
           x: {min: 2001, max: 2022, scale: 'linear'}, y: {min: 100, max: 100000000, scale: 'log'},
           toleranceX: 0.04, toleranceY: 0.055,
+          connectPoints: true,
           points: [
             {label: 'Sep 2001', x: 2001.75, y: 95263071.92},
             {label: 'Oct 2007', x: 2007.83, y: 7147571.39},
@@ -121,6 +124,7 @@ export const HOMEWORK_SECTIONS = [
       {
         id: 'hw-fusion-hypothesis', type: 'choice', marks: 2,
         prompt: '3(a) Which statement gives the chromosome-2 fusion hypothesis and one specific prediction?',
+        dataTable: {caption: 'Chromosome-2 observations', headers: ['Observation', 'Location / pattern'], rows: [['Corresponding banding regions', 'Chimpanzee chromosomes 12 and 13 align in order along human chromosome 2.'], ['Internal telomeric repeats', 'Inverted telomere-like repeats occur at human 2q13.'], ['Centromere evidence', 'Human chromosome 2 has one active centromere and a vestigial centromere remnant at 2q21.']]},
         figure: {src: 'assets/homework/chromosome-2-fusion.png', alt: 'Diagram showing chimpanzee chromosomes 12 and 13 and the predicted fusion structure in human chromosome 2', caption: 'Use the positions of banding, internal telomere repeats and the inactive centromere remnant to test the hypothesis.'},
         options: [
           {text: 'Human chromosome 2 arose by end-to-end fusion of two ancestral chromosomes; matching band order or internal telomeric repeats are predicted.', correct: true},
@@ -182,7 +186,7 @@ export const HOMEWORK_SECTIONS = [
       {
         id: 'hw-morphology', type: 'choice', marks: 1,
         prompt: '4(c) In one species, males and females naturally differ in appearance. Which term explains why morphology alone could mislead identification?',
-        figure: {src: 'assets/homework/frog-specimen-a.jpg', alt: 'Frog specimen photograph included in the supplied worksheet', caption: 'A photograph shows morphology, but age, sex, plasticity and convergent form may affect identification.'},
+        figure: {src: 'assets/homework/frog-specimen-b.jpg', alt: 'Romer’s tree frog photographed on a leaf', caption: 'A frog photograph illustrates visible morphology; age, sex, plasticity and convergent form can affect identification.'},
         options: [
           {text: 'Sexual dimorphism', correct: true},
           {text: 'Cryptic species', correct: false},
@@ -248,9 +252,10 @@ export const HOMEWORK_SECTIONS = [
       {
         id: 'hw-dichotomous-key', type: 'match', marks: 4,
         prompt: '6(a) Use observable features to identify the two frog species. Match each clue to the species that fits it.',
+        dataTable: {caption: 'Observable traits provided for the two species', headers: ['Species', 'Observable traits'], rows: [['*Liuixalus romeri*', 'Dark X-shaped dorsal mark; adult snout–vent length below 2.5 cm; disc-shaped toe pads.'], ['*Amolops hongkongensis*', 'Granular olive skin; adults exceed 4 cm; tadpoles have an abdominal suction disc.']]},
         figures: [
-          {src: 'assets/homework/frog-specimen-a.jpg', alt: 'Romer’s tree frog photograph from the supplied worksheet', caption: 'Specimen image A'},
-          {src: 'assets/homework/frog-specimen-b.jpg', alt: 'Second frog specimen photograph from the supplied worksheet', caption: 'Specimen image B'},
+          {src: 'assets/homework/frog-specimen-a.jpg', alt: 'Romer’s tree frog photographed on a leaf', caption: 'Romer’s tree frog'},
+          {src: 'assets/homework/amolops-specimen.jpg', alt: 'Hong Kong cascade frog photographed on rocky ground', caption: 'Hong Kong cascade frog'},
         ],
         pairs: [
           {term: 'Dark X-shaped dorsal mark; adult below 2.5 cm', answer: '*Liuixalus romeri*'},
@@ -273,6 +278,7 @@ export const HOMEWORK_SECTIONS = [
       {
         id: 'hw-edna-ratio', type: 'number', marks: 2,
         prompt: '7(a) In the mock-community table, herring mtDNA is 27.36% and Chinook salmon mtDNA is 0.50%. How many times greater is the herring proportion?',
+        dataTable: {caption: 'Mock-community template proportions', headers: ['Species', 'Proportion from gDNA', 'Proportion from mtDNA'], rows: [['*Clupea pallasii* (herring)', '7.56%', '27.36%'], ['*Oncorhynchus tshawytscha* (Chinook salmon)', '7.56%', '0.50%']]},
         fields: [{label: 'Ratio (×)', answer: 54.72, tolerance: 0.08, marks: 2}],
         explanation: '27.36% ÷ 0.50% = 54.72, or about 54.7 times. These are template proportions, not field abundance estimates.',
       },
@@ -406,12 +412,20 @@ export function initHomework() {
     const caption = create('caption', '', data.caption);
     const head = create('thead');
     const headRow = create('tr');
-    data.headers.forEach(label => headRow.append(create('th', '', label)));
+    data.headers.forEach(label => {
+      const cell = create('th');
+      addFormattedText(cell, label);
+      headRow.append(cell);
+    });
     head.append(headRow);
     const body = create('tbody');
     data.rows.forEach(row => {
       const tr = create('tr');
-      row.forEach(value => tr.append(create('td', '', value)));
+      row.forEach(value => {
+        const cell = create('td');
+        addFormattedText(cell, value);
+        tr.append(cell);
+      });
       body.append(tr);
     });
     table.append(caption, head, body);
@@ -437,8 +451,8 @@ export function initHomework() {
     head.append(eyebrow, marks);
     const prompt = create('h3', 'homework-prompt', question.prompt);
     article.append(head, prompt);
-    if (question.figure && question.type !== 'plot') addFigure(article, question.figure);
     if (question.dataTable) addDataTable(article, question.dataTable);
+    if (question.figure && question.type !== 'plot') addFigure(article, question.figure);
     if (question.figures) {
       const figureRow = create('div', 'homework-figure-row');
       question.figures.forEach(figure => addFigure(figureRow, figure));
@@ -525,6 +539,24 @@ export function initHomework() {
       image.loading = 'lazy';
       const markerLayer = create('div', 'homework-plot-markers');
       markerLayer.setAttribute('aria-hidden', 'true');
+      let connector = null;
+      if (question.graph.connectPoints) {
+        const svgNamespace = 'http://www.w3.org/2000/svg';
+        const connectorSvg = document.createElementNS(svgNamespace, 'svg');
+        connectorSvg.setAttribute('viewBox', '0 0 1 1');
+        connectorSvg.setAttribute('preserveAspectRatio', 'none');
+        connectorSvg.setAttribute('class', 'homework-plot-connector');
+        connectorSvg.setAttribute('aria-hidden', 'true');
+        connector = document.createElementNS(svgNamespace, 'polyline');
+        connector.setAttribute('fill', 'none');
+        connector.setAttribute('stroke', '#b86743');
+        connector.setAttribute('stroke-width', '3');
+        connector.setAttribute('stroke-linecap', 'round');
+        connector.setAttribute('stroke-linejoin', 'round');
+        connector.setAttribute('vector-effect', 'non-scaling-stroke');
+        connectorSvg.append(connector);
+        markerLayer.append(connectorSvg);
+      }
       stage.append(image, markerLayer);
       stage.addEventListener('click', event => {
         if (event.target.closest('.homework-plot-marker')) return;
@@ -537,6 +569,7 @@ export function initHomework() {
         if (x < b.left || x > b.right || y < b.top || y > b.bottom) return;
         const pointIndex = response.points.length;
         response.points.push({x, y});
+        if (connector) connector.setAttribute('points', response.points.map(point => `${point.x},${point.y}`).join(' '));
         const marker = create('span', 'homework-plot-marker', String(pointIndex + 1));
         marker.style.left = `${Math.min(98, Math.max(2, x * 100))}%`;
         marker.style.top = `${Math.min(98, Math.max(2, y * 100))}%`;
@@ -554,6 +587,7 @@ export function initHomework() {
         if (!response.points.length || responses.has(question.id)) return;
         response.points.pop();
         markerLayer.lastElementChild?.remove();
+        if (connector) connector.setAttribute('points', response.points.map(point => `${point.x},${point.y}`).join(' '));
         undo.disabled = response.points.length === 0;
         const next = question.graph.points[response.points.length];
         instructions.textContent = `Next point: ${next.label}. Select its position on the graph.`;

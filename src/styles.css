@@ -455,3 +455,7 @@ body.dark-mode .homework-data-table tbody tr:nth-child(even){background:#222f2b}
   .homework-restart{width:100%}
   .homework-download{width:100%}
 }
+
+
+/* Join date-ordered observations on the sequencing-cost graph. */
+.homework-plot-connector{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
