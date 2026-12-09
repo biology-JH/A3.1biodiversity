@@ -334,6 +334,10 @@ body.dark-mode .starter-option,body.dark-mode .checkpoint-option,body.dark-mode 
 .homework-launcher-panel{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:18px;align-items:center;margin:34px 0 12px;padding:25px 27px 50px;border:1px solid #d3e3d5;border-radius:24px;background:linear-gradient(125deg,#edf5e8,#fff 70%);box-shadow:var(--shadow)}
 .homework-launcher-icon{width:70px;height:70px;display:grid;place-items:center;border-radius:20px;background:#dcebaa;color:var(--forest)}
 .homework-launcher-icon svg{width:49px;height:49px}
+.homework-byline{display:grid;justify-items:start;gap:5px;margin-bottom:7px}
+.homework-author-row{display:flex;align-items:center;gap:12px;min-width:0}
+.homework-author-gif{display:block;flex:none;width:50pt;height:50pt;object-fit:contain;border-radius:8px}
+body .homework-author-credit{max-width:100%;color:var(--forest);font-size:24pt!important;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .homework-launcher-copy h2{margin:5px 0;color:var(--forest);font:600 30px/1.2 'Fraunces',Georgia,serif}
 .homework-launcher-copy p{margin:5px 0 0;color:#63746a;font-size:20px;line-height:1.45}
 .homework-launcher-button{display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:12px 17px;border:0;border-radius:16px;background:var(--forest);color:white;font-weight:700;box-shadow:0 8px 20px rgba(16,68,52,.16);transition:transform .18s,background .18s}
@@ -420,6 +424,7 @@ body.dark-mode .starter-option,body.dark-mode .checkpoint-option,body.dark-mode 
 .homework-download:hover{background:#cce48a}
 .homework-download:focus-visible{outline:3px solid #fff;outline-offset:3px}
 body.dark-mode .homework-launcher-panel,body.dark-mode .homework-question{background:#222f2b;border-color:#3a5144}
+body.dark-mode .homework-author-credit{color:#d8edce}
 body.dark-mode .homework-launcher-copy h2,body.dark-mode .homework-dialog-header h2,body.dark-mode .homework-section-heading h2{color:#d8edce}
 body.dark-mode .homework-info-toggle{background:#192522;border-color:#405149;color:#d5e3d9}
 body.dark-mode .homework-info-toggle:hover{background:#263631}
